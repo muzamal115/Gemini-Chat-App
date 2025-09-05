@@ -1,0 +1,42 @@
+
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Common scrollbar size */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+/* Scrollbar ka neecha wala background (transparent) */
+::-webkit-scrollbar-track {
+  background: transparent;  /* bilkul transparent */
+}
+
+/* Light mode ke liye */
+html {
+  scrollbar-color: #9ca3af transparent; /* Firefox support (gray thumb, transparent track) */
+}
+
+html::-webkit-scrollbar-thumb {
+  background: #9ca3af;      /* light gray */
+  border-radius: 6px;
+}
+
+html::-webkit-scrollbar-thumb:hover {
+  background: #6b7280;      /* darker gray */
+}
+
+/* Dark mode ke liye */
+html.dark {
+  scrollbar-color: #4b5563 transparent; /* darker thumb, transparent track */
+}
+
+html.dark::-webkit-scrollbar-thumb {
+  background: #4b5563;      /* dark gray */
+  border-radius: 6px;
+}
+
+html.dark::-webkit-scrollbar-thumb:hover {
+  background: #9ca3af;      /* hover par halka light gray */
+}
